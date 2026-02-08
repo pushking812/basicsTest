@@ -4,16 +4,16 @@ def matching_lines_from_file(path, pattern):
              if pattern in line:                 
                   yield line.rstrip('\n')
 
-
 def parse_log_records(lines):     
     for line in lines:         
         level, message = line.split(": ", 1)         
         yield {"level": level, "message": message}
 
-
-# log_lines  — это объект-генератор 
-log_lines = matching_lines_from_file("log.txt", "WARNING:") 
-for record in parse_log_records(log_lines):     
-    # Запись является словарем           
-    print(record)
-
+if __name__ == "__main__":
+    log_lines = matching_lines_from_file("log.txt", "WARNING:")
+    result = []
+    
+    for record in parse_log_records(log_lines):             
+        result.append(record)
+    
+    print(result)

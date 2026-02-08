@@ -6,12 +6,18 @@ def lines_from_file(path):
 def matching_lines(lines, pattern):     
     for line in lines:         
         if pattern in line:             
-            yield line
+            level, message = line.split(": ", 1)         
+            yield {"level": level, "message": message}
 
-lines = lines_from_file("log.txt") 
-matching = matching_lines(lines, 'WARNING:') 
-for line in matching:     
-    print(line)
+if __name__ == "__main__":
+    lines = lines_from_file("log.txt") 
+    matching = matching_lines(lines, 'WARNING:') 
+    result = []
+
+    for line in matching:     
+        result.append(line)
+
+    print(result)
 
 
 
