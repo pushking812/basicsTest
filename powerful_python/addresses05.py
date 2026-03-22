@@ -11,11 +11,15 @@ def house_records(lines):
         record[key] = value     
     yield record
     
+def house_records_from_file(path):
+    lines = lines_from_file(path)
+    yield from house_records(lines)
+    
 if __name__ == "__main__":
-    address_lines = lines_from_file("addresses.txt") 
+    address_lines = house_records_from_file("addresses.txt") 
     result = []
     
-    for house in house_records(address_lines):     
+    for house in address_lines:     
         result.append(house)
     
     print(result)
